@@ -1,0 +1,14 @@
+package com.example.simplefunctionandclass.entities
+
+class Booking(val Name: String, val NoPeople: Int, val Days: Int) {
+var amtToPay = 0.0
+
+    fun CalculateAmt(): Double{
+        this.amtToPay = (this.NoPeople * 50.5*this.Days).toDouble()
+        return this.amtToPay
+    }
+
+    fun GetName(): String{
+        return this.Name
+    }
+}
