@@ -33,22 +33,34 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             SimpleFunctionAndClassTheme {
+                var a = adder(5, 3)
+                println("Value is " + a)
+
+                var bookingOne = Booking("Ian", 3, 4)
+                val c = bookingOne.CalculateAmt()
+                println("You owe €" + c)
+                var bookingTwo = Booking("Mary", 3, 5)
+                var d = bookingTwo.CalculateAmt()
+                println("You owe €" + d)
+                println(bookingTwo.GetName())
                 simpleForm() // Calling the simpleForm composable
             }
         }
     }
 }
 
+fun adder(x: Int, y: Int): Int {
+    return x + y
+}
 
-/* Form for data capture in one function */
 @Composable
 fun simpleForm() {
     var nameOfPerson by remember { mutableStateOf("") }
-    var noOfDays by remember { mutableStateOf("") }
-    var noOfPeople by remember { mutableStateOf("") }
+    var noOfDays by remember{ mutableStateOf("") }
+    var noOfPeople by remember { mutableStateOf( "") }
     var bookingMessage by remember { mutableStateOf("") }
     LazyColumn() {
-        item {
+        item{
             Spacer(Modifier.size(100.dp))
         }
         item {
@@ -86,23 +98,15 @@ fun simpleForm() {
                 Modifier.padding(30.dp)
             ) {
                 Button(onClick = {
-                    bookingMessage = " ...."
-                    println("Name " + nameOfPerson)
-                    println("Number of Days " + noOfDays)
-                    println("Number of people " + noOfPeople)
-                    val bookOne = Booking(nameOfPerson, noOfPeople.toInt(), noOfDays.toInt())
+                    println("Name " +nameOfPerson)
+                    println("Number of Days "+noOfDays)
+                    println("Number of people " +noOfPeople)
+                    val bookOne = Booking(nameOfPerson,noOfPeople.toInt(),noOfDays.toInt())
                     println(bookOne.CalculateAmt())
-                    bookingMessage =  bookingMessage + nameOfPerson + " ...."+noOfDays
-                    nameOfPerson = ""
-                    noOfDays = ""
-                    noOfPeople = ""
                 }) {
                     Text(text = "Make Booking")
                 }
             }
-        }
-        item{
-            Text(text = bookingMessage)
         }
     }
 }
