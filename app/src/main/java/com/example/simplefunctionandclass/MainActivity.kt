@@ -103,10 +103,20 @@ fun simpleForm() {
                     println("Number of people " +noOfPeople)
                     val bookOne = Booking(nameOfPerson,noOfPeople.toInt(),noOfDays.toInt())
                     println(bookOne.CalculateAmt())
+                    bookingMessage = "\t Hello " +nameOfPerson+".\n"
+
+                    nameOfPerson = ""
+                    noOfDays = ""
+                    noOfPeople = ""
+
                 }) {
                     Text(text = "Make Booking")
                 }
             }
         }
+        item {
+            Text(text = bookingMessage)
+        }
+
     }
 }
