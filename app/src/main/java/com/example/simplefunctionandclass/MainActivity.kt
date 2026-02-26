@@ -12,11 +12,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,6 +30,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.simplefunctionandclass.entities.Booking
 import com.example.simplefunctionandclass.ui.theme.SimpleFunctionAndClassTheme
+import kotlin.math.roundToInt
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,32 +38,24 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             SimpleFunctionAndClassTheme {
-                var a = adder(5, 3)
-                println("Value is " + a)
-
-                var bookingOne = Booking("Ian", 3, 4)
-                val c = bookingOne.CalculateAmt()
-                println("You owe €" + c)
-                var bookingTwo = Booking("Mary", 3, 5)
-                var d = bookingTwo.CalculateAmt()
-                println("You owe €" + d)
-                println(bookingTwo.GetName())
                 simpleForm() // Calling the simpleForm composable
             }
         }
     }
 }
 
-fun adder(x: Int, y: Int): Int {
-    return x + y
-}
 
+/* Form for data capture in one function */
 @Composable
 fun simpleForm() {
+    /* Variables used to populate form.
+    Need "remember" and mutable to update the form */
+    var vol = 0
     var nameOfPerson by remember { mutableStateOf("") }
     var noOfDays by remember{ mutableStateOf("") }
     var noOfPeople by remember { mutableStateOf( "") }
     var bookingMessage by remember { mutableStateOf("") }
+    /* Setting up a LazyColumn to assist with format */
     LazyColumn() {
         item{
             Spacer(Modifier.size(100.dp))
@@ -67,7 +64,7 @@ fun simpleForm() {
             Row(Modifier.padding(20.dp)) {
                 Text("Enter Name ......\t")
                 TextField(
-                    value = nameOfPerson,
+                    value = nameOfPerson, // Initial value
                     onValueChange = { nameOfPerson = it }
                 )
 
@@ -91,6 +88,36 @@ fun simpleForm() {
                 )
             }
         }
+ /*       item{
+            Row{Modifier.padding(all= 20.dp)
+                var sliderPosition by remember { mutableFloatStateOf(0f) }
+
+                Text("Value for Money")
+                Slider(
+                    value = sliderPosition,
+                    onValueChange = { sliderPosition = it },
+                    colors = SliderDefaults.colors(
+                        thumbColor = MaterialTheme.colorScheme.secondary,
+                        activeTrackColor = MaterialTheme.colorScheme.secondary,
+                        inactiveTrackColor = MaterialTheme.colorScheme.secondaryContainer,
+                    ),
+                    steps = 4, // There will be 15 possible values on the slider
+                    valueRange = 0f..4f // The actual range of the slider
+                )
+                // A calculation to convert the float value to a percentage
+                 vol = ((sliderPosition / 4) * 100).roundToInt()
+
+                Text(text = "           <============> Volume $vol % <============>")
+
+
+            }
+
+        }
+        item{
+            Spacer(Modifier.size(20.dp))
+            Text(text = "           <============> Volume $vol % <============>")
+
+        }*/
 
         item {
             Spacer(Modifier.size(20.dp))
@@ -101,8 +128,13 @@ fun simpleForm() {
                     println("Name " +nameOfPerson)
                     println("Number of Days "+noOfDays)
                     println("Number of people " +noOfPeople)
+/* Creating an instance of Booking */
                     val bookOne = Booking(nameOfPerson,noOfPeople.toInt(),noOfDays.toInt())
+                   /* Calling CalculateAmt function */
                     println(bookOne.CalculateAmt())
+                    nameOfPerson = ""
+                    noOfDays = ""
+                    noOfPeople = ""
                 }) {
                     Text(text = "Make Booking")
                 }
