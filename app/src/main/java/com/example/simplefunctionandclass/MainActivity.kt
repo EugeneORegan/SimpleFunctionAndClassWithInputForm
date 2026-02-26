@@ -79,6 +79,7 @@ fun simpleForm() {
                 )
             }
         }
+
         item {
             Row(Modifier.padding(20.dp)) {
                 Text("Enter No of Days Stay ......\t")
