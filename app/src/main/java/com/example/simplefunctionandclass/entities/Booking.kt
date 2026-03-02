@@ -11,4 +11,8 @@ var amtToPay = 0.0
     fun GetName(): String{
         return this.Name
     }
+
+    override fun toString(): String {
+        return "Booking Details :::Name='$Name', NoPeople=$NoPeople, Days=$Days, amtToPay=$amtToPay"
+    }
 }
